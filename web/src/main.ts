@@ -1,7 +1,10 @@
 import { betRate, trainDeal, type Table } from "./cfr";
 import { chartSvg, type Point } from "./chart";
-import { botMove, isOver, isYourTurn, newHand, yourWinnings, type Hand, type Move } from "./game";
+import { botMove, isBluff, isOver, isYourTurn, newHand, riggedBluff, yourWinnings, type Hand, type Move } from "./game";
 import { CARDS } from "./kuhn";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/public-sans";
+import "./style.css";
 
 const SITUATIONS: Record<string, string> = {
   "": "acts first",
@@ -75,14 +78,22 @@ byId("reset").addEventListener("click", () => {
 
 let hand: Hand = newHand(0);
 let score = 0;
+let rigged = false; // true while a staged bluff is on the table
 let moves: string[] = []; // what has happened this hand, in words
 
 function showGame(): void {
   const over = isOver(hand);
   const facingBet = hand.history.endsWith("b");
-  byId("your-card").textContent = hand.cards[hand.yourSeat];
-  byId("bot-card").textContent = over ? hand.cards[1 - hand.yourSeat] : "?";
-  byId("bot-card").className = over ? "card" : "card back";
+  const yourCard = hand.cards[hand.yourSeat];
+  const botCard = over ? hand.cards[1 - hand.yourSeat] : "?";
+  const bluffed = isBluff(hand);
+  byId("your-card").textContent = yourCard;
+  byId("your-card").setAttribute("aria-label", `Your card: ${yourCard}`);
+  byId("bot-card").textContent = botCard;
+  byId("bot-card").setAttribute("aria-label", over ? `Bot's card: ${botCard}` : "Bot's card, face down");
+  byId("bot-card").className = over ? "card flip" : "card back";
+  byId("table").classList.toggle("is-bluff", bluffed);
+  byId("bluff").hidden = !bluffed;
   byId("pass").textContent = facingBet ? "Fold" : "Check";
   byId("bet").textContent = facingBet ? "Call" : "Bet";
   (byId("pass") as HTMLButtonElement).disabled = !isYourTurn(hand);
@@ -90,7 +101,8 @@ function showGame(): void {
   (byId("next") as HTMLButtonElement).disabled = !over;
   const won = over ? yourWinnings(hand) : 0;
   const result = over ? `You ${won > 0 ? "win" : "lose"} ${Math.abs(won)}.` : "Your turn.";
-  byId("log").textContent = [...moves, result].join(" ");
+  const why = bluffed ? "It bet with a J, the worst card." : "";
+  byId("log").textContent = [...moves, why, result].filter(Boolean).join(" ");
   byId("score").textContent = String(score);
 }
 
@@ -99,7 +111,7 @@ function makeMove(who: string, move: Move): void {
   const word = move === "b" ? (facingBet ? "call" : "bet") : facingBet ? "fold" : "check";
   moves.push(`${who} ${word}${who === "You" ? "" : "s"}.`);
   hand.history += move;
-  if (isOver(hand)) score += yourWinnings(hand);
+  if (isOver(hand) && !rigged) score += yourWinnings(hand); // staged hands don't count
 }
 
 // Let the bot move until it is your turn or the hand ends.
@@ -108,8 +120,17 @@ function botTurns(): void {
   showGame();
 }
 
+function dealBluff(): void {
+  hand = riggedBluff();
+  rigged = true;
+  moves = ["Staged hand, not scored.", "Bot bets."];
+  showGame();
+  byId("bet").focus();
+}
+
 function deal(yourSeat: number): void {
   hand = newHand(yourSeat);
+  rigged = false;
   moves = [yourSeat === 0 ? "You act first." : "Bot acts first."];
   botTurns();
 }
@@ -118,11 +139,13 @@ function youPlay(move: Move): void {
   if (!isYourTurn(hand)) return;
   makeMove("You", move);
   botTurns();
+  if (isOver(hand)) byId("next").focus(); // keep keyboard players in place
 }
 
 byId("pass").addEventListener("click", () => youPlay("p"));
 byId("bet").addEventListener("click", () => youPlay("b"));
 byId("next").addEventListener("click", () => deal(1 - hand.yourSeat)); // take turns going first
+byId("rig").addEventListener("click", dealBluff);
 
 show();
 deal(0);

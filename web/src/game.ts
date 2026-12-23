@@ -14,6 +14,19 @@ export function newHand(yourSeat: number): Hand {
 export const isOver = (hand: Hand) => FINISHED.includes(hand.history);
 export const isYourTurn = (hand: Hand) => !isOver(hand) && hand.history.length % 2 === hand.yourSeat;
 
+// True when the hand is over and the bot opened the betting while holding J.
+export function isBluff(hand: Hand): boolean {
+  const botSeat = 1 - hand.yourSeat;
+  const firstBet = hand.history.indexOf("b");
+  return isOver(hand) && hand.cards[botSeat] === "J" && firstBet % 2 === botSeat;
+}
+
+// A staged hand for visitors in a hurry: you hold Q or K, the bot holds J and has bet.
+export function riggedBluff(): Hand {
+  const yours: Card = Math.random() < 0.5 ? "Q" : "K";
+  return { cards: ["J", yours], yourSeat: 1, history: "b" };
+}
+
 // Chips you win (negative = lose) once the hand is over.
 export function yourWinnings(hand: Hand): number {
   const first = payoff(hand.cards[0], hand.cards[1], hand.history);
