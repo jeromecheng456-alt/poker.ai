@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catch the bot bluffing | a poker AI by Jerome</title>
+    <meta name="description" content="A poker bot that taught itself to bluff. Play it in your browser." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>" />
+  </head>
+  <body>
+    <a class="skip" href="#table">Skip to the table</a>
+    <main>
+      <header class="hero">
+        <h1>Nobody taught it to bluff.</h1>
+        <p>This poker bot learned by playing itself. Now it bets with its worst card, on purpose. Catch it.</p>
+      </header>
+
+      <section id="table" class="felt" aria-labelledby="table-title">
+        <h2 id="table-title">Play the bot</h2>
+        <p class="rules">Cards J, Q, K. K wins. You each put in 1 chip; a bet adds 1.</p>
+        <div class="seat">
+          <div id="bot-card" class="card back" role="img"></div>
+          <span>Bot</span>
+        </div>
+        <div class="middle" aria-live="polite">
+          <p id="bluff" class="bluff" hidden>Bluff.</p>
+          <p id="log"></p>
+        </div>
+        <div class="seat">
+          <div id="your-card" class="card" role="img"></div>
+          <span>You</span>
+        </div>
+        <div class="actions">
+          <button id="pass"></button>
+          <button id="bet"></button>
+          <button id="next">Deal next hand</button>
+        </div>
+        <p>Your chips: <strong id="score">0</strong></p>
+        <button id="rig" class="quiet">No time? Deal me a bluff</button>
+      </section>
+
+      <section class="learned" aria-labelledby="learned-title">
+        <h2 id="learned-title">It worked out the odds by itself</h2>
+        <p>With a K, the best card, it often bets. With a J it bluffs about <strong>one third as often</strong>. If it bluffed more, you should always call with a Q; if less, you should always fold one.</p>
+        <figure>
+          <div id="chart"></div>
+          <figcaption>Dashed line: one third of the K rate, the value game theory predicts.</figcaption>
+        </figure>
+        <div class="actions">
+          <button id="reset">Wipe its memory</button>
+          <button id="train">Train 100,000 hands</button>
+          <span>Hands played: <strong id="count">0</strong></span>
+        </div>
+        <details>
+          <summary>See all 12 decisions it learned</summary>
+          <table>
+            <thead>
+              <tr><th>Bot holds</th><th>Situation</th><th>Bets or calls</th></tr>
+            </thead>
+            <tbody id="spots"></tbody>
+          </table>
+        </details>
+      </section>
+
+      <footer>
+        <h2>How it learns</h2>
+        <p>After every hand it asks which move it wishes it had made more, then does that more often. The method is called counterfactual regret minimisation. It runs entirely in your browser.</p>
+        <p><a href="https://github.com/jeromecheng456-alt/poker.ai">Read the code on GitHub</a></p>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
