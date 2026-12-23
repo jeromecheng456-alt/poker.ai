@@ -9,6 +9,17 @@
     <main>
       <h1>Poker AI that learns to bluff</h1>
       <section>
+        <h2>Play the bot</h2>
+        <p>Three cards: J, Q, K. Each player puts in 1 chip and gets one card. A bet is 1 more chip.</p>
+        <p>Bot's card: <strong id="bot-card"></strong></p>
+        <p>Your card: <strong id="your-card"></strong></p>
+        <p id="log"></p>
+        <button id="pass"></button>
+        <button id="bet"></button>
+        <button id="next">Next hand</button>
+        <p>Your chips: <strong id="score">0</strong></p>
+      </section>
+      <section>
         <h2>Training</h2>
         <p>The bot plays against itself. After each hand it asks which move it wishes it had made more.</p>
         <button id="train">Train 100,000 more</button>

@@ -1,5 +1,6 @@
 import { betRate, trainDeal, type Table } from "./cfr";
 import { chartSvg, type Point } from "./chart";
+import { botMove, isOver, isYourTurn, newHand, yourWinnings, type Hand, type Move } from "./game";
 import { CARDS } from "./kuhn";
 
 const SITUATIONS: Record<string, string> = {
@@ -70,5 +71,58 @@ byId("reset").addEventListener("click", () => {
   show();
 });
 
+// --- Play against the bot ---
+
+let hand: Hand = newHand(0);
+let score = 0;
+let moves: string[] = []; // what has happened this hand, in words
+
+function showGame(): void {
+  const over = isOver(hand);
+  const facingBet = hand.history.endsWith("b");
+  byId("your-card").textContent = hand.cards[hand.yourSeat];
+  byId("bot-card").textContent = over ? hand.cards[1 - hand.yourSeat] : "?";
+  byId("pass").textContent = facingBet ? "Fold" : "Check";
+  byId("bet").textContent = facingBet ? "Call" : "Bet";
+  (byId("pass") as HTMLButtonElement).disabled = !isYourTurn(hand);
+  (byId("bet") as HTMLButtonElement).disabled = !isYourTurn(hand);
+  (byId("next") as HTMLButtonElement).disabled = !over;
+  const won = over ? yourWinnings(hand) : 0;
+  const result = over ? `You ${won > 0 ? "win" : "lose"} ${Math.abs(won)}.` : "Your turn.";
+  byId("log").textContent = [...moves, result].join(" ");
+  byId("score").textContent = String(score);
+}
+
+function makeMove(who: string, move: Move): void {
+  const facingBet = hand.history.endsWith("b");
+  const word = move === "b" ? (facingBet ? "call" : "bet") : facingBet ? "fold" : "check";
+  moves.push(`${who} ${word}${who === "You" ? "" : "s"}.`);
+  hand.history += move;
+  if (isOver(hand)) score += yourWinnings(hand);
+}
+
+// Let the bot move until it is your turn or the hand ends.
+function botTurns(): void {
+  while (!isOver(hand) && !isYourTurn(hand)) makeMove("Bot", botMove(table, hand));
+  showGame();
+}
+
+function deal(yourSeat: number): void {
+  hand = newHand(yourSeat);
+  moves = [yourSeat === 0 ? "You act first." : "Bot acts first."];
+  botTurns();
+}
+
+function youPlay(move: Move): void {
+  if (!isYourTurn(hand)) return;
+  makeMove("You", move);
+  botTurns();
+}
+
+byId("pass").addEventListener("click", () => youPlay("p"));
+byId("bet").addEventListener("click", () => youPlay("b"));
+byId("next").addEventListener("click", () => deal(1 - hand.yourSeat)); // take turns going first
+
 show();
+deal(0);
 train(100_000); // the bot trains as soon as the page opens
