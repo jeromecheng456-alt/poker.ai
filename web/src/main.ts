@@ -1,4 +1,5 @@
 import { betRate, trainDeal, type Table } from "./cfr";
+import { chartSvg, type Point } from "./chart";
 import { CARDS } from "./kuhn";
 
 const SITUATIONS: Record<string, string> = {
@@ -12,12 +13,14 @@ const BATCH = 2000; // hands per screen refresh, so the page does not freeze
 let table: Table = {};
 let count = 0;
 let remaining = 0; // hands still to train
+let points: Point[] = []; // chart history, one per batch
 
 const byId = (id: string) => document.getElementById(id)!;
 
 // Redraw the hand count and the 12-row table.
 function show(): void {
   byId("count").textContent = count.toLocaleString();
+  byId("chart").innerHTML = chartSvg(points);
   byId("spots").innerHTML = Object.entries(SITUATIONS)
     .flatMap(([history, label]) =>
       CARDS.map((card) => {
@@ -35,6 +38,9 @@ function step(): void {
   for (let i = 0; i < size; i++) trainDeal(table);
   count += size;
   remaining -= size;
+  const j = betRate(table, "J");
+  const k = betRate(table, "K");
+  if (j !== null && k !== null) points.push({ hands: count, j, k });
   show();
 }
 
@@ -60,6 +66,7 @@ byId("reset").addEventListener("click", () => {
   table = {};
   count = 0;
   remaining = 0;
+  points = [];
   show();
 });
 
