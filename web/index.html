@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poker AI that learns to bluff</title>
+  </head>
+  <body>
+    <main>
+      <h1>Poker AI that learns to bluff</h1>
+      <section>
+        <h2>Training</h2>
+        <p>The bot plays against itself. After each hand it asks which move it wishes it had made more.</p>
+        <button id="train">Train 100,000 more</button>
+        <button id="reset">Reset</button>
+        <p>Hands played: <strong id="count">0</strong></p>
+        <table>
+          <thead>
+            <tr><th>Bot holds</th><th>Situation</th><th>Bets or calls</th></tr>
+          </thead>
+          <tbody id="spots"></tbody>
+        </table>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

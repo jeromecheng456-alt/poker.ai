@@ -1,4 +1,18 @@
-import { FINISHED, payoff, type Card } from "./kuhn";
+import { CARDS, FINISHED, payoff, type Card } from "./kuhn";
+
+// Deal two different random cards and learn from that one hand.
+export function trainDeal(table: Table): void {
+  const first = Math.floor(Math.random() * 3);
+  const second = (first + 1 + Math.floor(Math.random() * 2)) % 3; // never same as first
+  play(table, [CARDS[first], CARDS[second]]);
+}
+
+// Average bet rate at a spot, or null if it has never been visited.
+export function betRate(table: Table, spot: string): number | null {
+  if (!table[spot]) return null;
+  const [passed, bet] = table[spot].total;
+  return passed + bet === 0 ? null : bet / (passed + bet);
+}
 
 // What the bot remembers for one spot. Each pair is [pass, bet].
 export type Spot = { regret: number[]; total: number[] };
