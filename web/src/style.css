@@ -1,0 +1,70 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: #14231c;
+  color: #f4efe2;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main { max-width: 660px; margin: 0 auto; }
+h1 { text-align: center; line-height: 1.2; }
+h2 { margin-top: 0; }
+
+/* The felt table with a wooden rim */
+.felt {
+  background: radial-gradient(#1f7a4d, #0f5132);
+  border: 10px solid #6b4226;
+  border-radius: 32px;
+  padding: 20px;
+  text-align: center;
+}
+
+.panel {
+  background: #f4efe2;
+  color: #222;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.seat { margin: 8px 0; }
+
+.card {
+  display: inline-grid;
+  place-items: center;
+  width: 76px;
+  height: 108px;
+  background: white;
+  color: #1a1a1a;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 40%);
+  font: bold 40px Georgia, serif;
+}
+
+/* Face-down card */
+.card.back {
+  background: repeating-linear-gradient(45deg, #8e1b2b 0 6px, #b5293c 6px 12px);
+  color: white;
+  border: 4px solid white;
+}
+
+button {
+  margin: 4px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #e8b84a;
+  color: #222;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.35; cursor: default; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #ddd3bd; }
+.note { font-size: 0.9rem; opacity: 0.85; }

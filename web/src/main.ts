@@ -82,6 +82,7 @@ function showGame(): void {
   const facingBet = hand.history.endsWith("b");
   byId("your-card").textContent = hand.cards[hand.yourSeat];
   byId("bot-card").textContent = over ? hand.cards[1 - hand.yourSeat] : "?";
+  byId("bot-card").className = over ? "card" : "card back";
   byId("pass").textContent = facingBet ? "Fold" : "Check";
   byId("bet").textContent = facingBet ? "Call" : "Bet";
   (byId("pass") as HTMLButtonElement).disabled = !isYourTurn(hand);

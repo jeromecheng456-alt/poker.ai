@@ -1,8 +1,8 @@
 // One snapshot of the opening bet rates after a number of hands (rates are 0 to 1).
 export type Point = { hands: number; j: number; k: number };
 
-const WIDTH = 600;
-const HEIGHT = 300;
+const WIDTH = 420;
+const HEIGHT = 260;
 const PAD = 40; // space for the axis labels
 
 // Build the chart as SVG: a picture described by text, so no library is needed.
@@ -25,7 +25,7 @@ export function chartSvg(points: Point[]): string {
     .join("");
 
   return (
-    `<svg viewBox="0 0 ${WIDTH} ${HEIGHT}" width="100%" style="max-width:${WIDTH}px">` +
+    `<svg viewBox="0 0 ${WIDTH} ${HEIGHT}" width="100%">` +
     grid +
     line((p) => p.k, "#1f6feb") +
     line((p) => p.j, "#d1242f") +

@@ -4,35 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Poker AI that learns to bluff</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <main>
       <h1>Poker AI that learns to bluff</h1>
-      <section>
+      <p class="note">Nobody told this bot to bluff. It learned by playing itself, right here in your browser.</p>
+      <section class="felt">
         <h2>Play the bot</h2>
-        <p>Three cards: J, Q, K. Each player puts in 1 chip and gets one card. A bet is 1 more chip.</p>
-        <p>Bot's card: <strong id="bot-card"></strong></p>
-        <p>Your card: <strong id="your-card"></strong></p>
+        <p class="note">Three cards: J, Q, K. K is best. Each player puts in 1 chip and gets one card. A bet is 1 more chip.</p>
+        <div class="seat"><div id="bot-card" class="card back"></div><div>Bot</div></div>
         <p id="log"></p>
+        <div class="seat"><div id="your-card" class="card"></div><div>You</div></div>
         <button id="pass"></button>
         <button id="bet"></button>
         <button id="next">Next hand</button>
         <p>Your chips: <strong id="score">0</strong></p>
+        <p class="note">The bot sees only its own card and your moves. Sometimes it bets with a J: that is a bluff.</p>
       </section>
-      <section>
-        <h2>Training</h2>
-        <p>The bot plays against itself. After each hand it asks which move it wishes it had made more.</p>
-        <button id="train">Train 100,000 more</button>
-        <button id="reset">Reset</button>
-        <p>Hands played: <strong id="count">0</strong></p>
-        <table>
-          <thead>
-            <tr><th>Bot holds</th><th>Situation</th><th>Bets or calls</th></tr>
-          </thead>
-          <tbody id="spots"></tbody>
-        </table>
-      </section>
-      <section>
+      <section class="panel">
         <h2>Watch it learn to bluff</h2>
         <p>How often the bot bets when it acts first. Betting with J, the worst card, is a bluff.</p>
         <p>
@@ -40,6 +31,21 @@
           <span style="color: #d1242f">Red: bets with J (bluff). Red dashed: K ÷ 3, where theory says the bluff should be.</span>
         </p>
         <div id="chart"></div>
+        <p class="note">If it never bluffed, you would know every bet was strong and simply fold. Bluffing one third as often as it bets a K leaves you nothing to exploit.</p>
+      </section>
+      <section class="panel">
+        <h2>Training</h2>
+        <p>The bot plays against itself. After each hand it asks which move it wishes it had made more, and does that more often. This is called counterfactual regret minimisation (CFR).</p>
+        <button id="train">Train 100,000 more</button>
+        <button id="reset">Reset</button>
+        <p>Hands played: <strong id="count">0</strong></p>
+        <p class="note">Press Reset to make the bot forget everything, then Train to watch it learn from zero.</p>
+        <table>
+          <thead>
+            <tr><th>Bot holds</th><th>Situation</th><th>Bets or calls</th></tr>
+          </thead>
+          <tbody id="spots"></tbody>
+        </table>
       </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
