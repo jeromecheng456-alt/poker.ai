@@ -15,11 +15,16 @@ def money(cents):
     return f"${cents / 100:.2f}"
 
 
-def move_options(node, hand):
-    """The moves allowed here, as {letter: (words, total to raise to)}."""
+def move_options(node, hand, raises=None):
+    """The moves allowed here, as {letter: (words, total to raise to)}.
+
+    raises is {total: letter}. Without it, the 2-player bet sizes are used.
+    """
     owed = hand.to_call(hand.turn)
-    raised = any(letter in node.name.split("/")[-1] for letter in "qh")
-    totals = {letter: total for total, letter in raise_totals(hand, raised).items()}
+    if raises is None:
+        raised = any(letter in node.name.split("/")[-1] for letter in "qh")
+        raises = raise_totals(hand, raised) if "a" in node.moves else {}
+    totals = {letter: total for total, letter in raises.items()}
     words = {"f": "fold", "c": f"call {money(owed)}" if owed else "check"}
     verb = "raise to" if hand.high else "bet"
     for letter, total in totals.items():
