@@ -32,6 +32,16 @@ A phone page for a friendly home game where everyone knows and agrees. I type my
 
 "No bot move" always shows the chance of winning and the price of calling (amount to call / pot after calling). The chance of winning is against random hands, so the page says it looks too high when someone bets big.
 
+### Details settled in chunk 3
+
+- "Nearest size" is by ratio: before the flop on the total raised to, after it on the share of the pot. A first raise to about $13 or more therefore counts as all-in.
+- If a bet is 2 times or more away from the size used for it, the advice is marked as an odd bet size, because the real price is quite different from the one the bot learned.
+- A raise on top of a bet the bot counted as all-in is treated as a call.
+- If a big bet was counted as all-in but the real players still have money and play on, there is no bot move after it.
+- After the flop, a re-raise the bot does not know means no bot move for the rest of the hand.
+- All-in players enter their real amount, so a short all-in works. If nobody can answer a raise, the bot's raises count as calling.
+- Suggested bets are rounded to $0.50.
+
 ## Strategy file
 
 - Every spot in a fixed order: betting situations in the order `tree6.py` builds them, then the flop games by pot; within each, hand groups in a fixed order.
