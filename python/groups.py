@@ -60,11 +60,11 @@ def make_batch(seed):
     return [make_deal(rng) for _ in range(BATCH)]
 
 
-def prepare(count, name="train"):
+def prepare(count, name="train", job=make_batch):
     """Many deals, using every processor core. The same name always gives the same deals."""
     seeds = [f"{name}-{i}" for i in range(count // BATCH)]
     with Pool() as pool:
-        return [deal for batch in pool.imap(make_batch, seeds) for deal in batch]
+        return [deal for batch in pool.imap(job, seeds) for deal in batch]
 
 
 if __name__ == "__main__":
