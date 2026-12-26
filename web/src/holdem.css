@@ -1,0 +1,44 @@
+/* The six-player table: five bots in an arc, the board, then your seat */
+.bots { list-style: none; margin: 16px auto 0; padding: 0; max-width: 620px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.bots li { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 6px 2px; border-radius: 12px; }
+.bots li:nth-child(1), .bots li:nth-child(5) { margin-top: 28px; }
+.bots li:nth-child(2), .bots li:nth-child(4) { margin-top: 8px; }
+.bots .thinking { background: oklch(1 0 0 / 14%); }
+.bots .winner { box-shadow: inset 0 0 0 2px var(--chip); }
+.bots .name { font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+.bots .said { min-height: 2.5em; font-size: 0.8rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+
+.dealer { display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; margin-left: 4px; border-radius: 50%; background: var(--chip); color: var(--ink); font-size: 0.75rem; }
+
+.hole { display: flex; justify-content: center; gap: 4px; transition: opacity 0.2s var(--out); }
+.folded .hole, .hole.folded { opacity: 0.4; }
+
+/* Rank over suit on every card of this page */
+#holdem .card { align-content: center; line-height: 1; letter-spacing: -0.04em; }
+#holdem .card i { font-style: normal; font-size: 0.8em; }
+#holdem .card.red { color: var(--bluff); }
+#holdem .bots .card { width: clamp(24px, 7.4vw, 40px); height: clamp(36px, 11vw, 58px); border-radius: 5px; font-size: clamp(0.85rem, 4vw, 1.3rem); box-shadow: 0 2px 4px oklch(0 0 0 / 30%); }
+#holdem .bots .card.back { border-width: 2px; }
+
+.board { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+#holdem .board .card { width: clamp(44px, 13vw, 60px); height: clamp(62px, 18vw, 84px); border-radius: 8px; font-size: clamp(1.4rem, 6vw, 1.9rem); }
+#holdem .card.empty { background: none; border: 2px dashed oklch(1 0 0 / 35%); box-shadow: none; }
+.felt .pot { margin-block: 10px 0; }
+
+#holdem .middle { min-height: 84px; }
+#holdem .bluff { font-size: clamp(3rem, 14vw, 4rem); }
+#holdem .seat .card { width: 64px; height: 90px; font-size: 2.1rem; }
+
+/* Room for two rows of buttons on a phone, so the table does not jump between turns */
+#holdem .actions { min-height: 106px; align-content: start; margin-top: 14px; }
+#holdem .actions button { padding-inline: 18px; font-variant-numeric: tabular-nums; }
+
+.learned table { margin-block: 24px; max-width: 460px; }
+.learned td:last-child, .learned th:last-child { text-align: right; }
+
+@media (min-width: 960px) {
+  #holdem .actions { min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hole { transition: none; }
+}
