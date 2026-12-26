@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Six-player hold'em | a poker AI by Jerome</title>
+    <meta name="description" content="Play six-player Texas hold'em against five copies of a bot that taught itself. It runs in your browser." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>" />
+  </head>
+  <body>
+    <a class="skip" href="#holdem">Skip to the table</a>
+    <header class="site">
+      <nav aria-label="Games">
+        <a href="/">Kuhn poker</a>
+        <a href="/leduc.html">Leduc poker</a>
+        <a href="/holdem.html" aria-current="page">Hold'em</a>
+      </nav>
+    </header>
+    <main>
+      <header class="hero">
+        <h1>Five bots. One empty seat.</h1>
+        <p>This is Texas hold'em with the full deck. The bot in every other seat learned it over 20 million practice hands.</p>
+      </header>
+
+      <section id="holdem" class="felt" aria-labelledby="holdem-title">
+        <h2 id="holdem-title">Take a seat</h2>
+        <p class="rules">Play money. Everyone starts each hand with $50, and the blinds are $0.50 and $1. If three or more of you see the flop, betting stops and the best hand wins.</p>
+        <ul id="holdem-bots" class="bots" aria-label="Bots"></ul>
+        <div id="holdem-board" class="board" role="group" aria-label="Board"><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="pot">Pot: <strong id="holdem-pot">$0</strong></p>
+        <div class="middle">
+          <p id="holdem-bluff" class="bluff" hidden>Bluff.</p>
+          <p id="holdem-log" aria-live="polite">Loading the bots...</p>
+        </div>
+        <div class="seat">
+          <div id="holdem-yours" class="hole" role="group" aria-label="Your cards"></div>
+          <span id="holdem-you">You</span>
+        </div>
+        <div class="actions" id="holdem-actions">
+          <button id="holdem-fold" disabled>Fold</button>
+          <button id="holdem-call" disabled></button>
+          <button id="holdem-small" disabled></button>
+          <button id="holdem-big" disabled></button>
+          <button id="holdem-allin" class="quiet" disabled></button>
+          <button id="holdem-next" disabled>Deal next hand</button>
+        </div>
+        <p>Your winnings: <strong id="holdem-score">$0</strong></p>
+      </section>
+
+      <section class="learned" aria-labelledby="holdem-learned-title">
+        <h2 id="holdem-learned-title">Good, but beatable</h2>
+        <p>Kuhn poker has 12 decisions to learn and Leduc has 288. This bot learned <strong>1,012,229</strong>. I then sat it down with five copies of a simpler bot for 100,000 new deals, in every seat.</p>
+        <table>
+          <thead><tr><th scope="col">Five opponents who</th><th scope="col">Cents won per hand</th></tr></thead>
+          <tbody>
+            <tr><td>play at random</td><td>+154.1</td></tr>
+            <tr><td>always go all-in</td><td>+156.1</td></tr>
+            <tr><td>always call</td><td>+79.1</td></tr>
+            <tr><td>follow careful rules and never bluff</td><td>-5.1</td></tr>
+          </tbody>
+        </table>
+        <p>So it still loses a little to patient players. It probably calls too often before the flop, because it never learned to bet against two or more people after it.</p>
+      </section>
+
+      <footer>
+        <h2>How it learns</h2>
+        <p>It uses the same method as the Kuhn bot, counterfactual regret minimisation. A full deck has far too many hands to learn one by one, so after the flop it groups them by their chance of winning. It also knows only a few bet sizes, which is why you get those sizes too. It was trained beforehand in Python, not in your browser.</p>
+        <p><a href="https://github.com/jeromecheng456-alt/poker.ai">Read the code on GitHub</a></p>
+      </footer>
+    </main>
+    <script type="module" src="/src/holdem-game.ts"></script>
+  </body>
+</html>
