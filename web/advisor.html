@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Home game advisor</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>" />
+  </head>
+  <body class="advisor">
+    <header class="bar">
+      <h1>Advisor</h1>
+      <button id="undo" class="quiet">Undo</button>
+      <button id="next" class="quiet">Next hand</button>
+    </header>
+    <main>
+      <section class="felt" aria-label="Table">
+        <ol id="seats" class="seats"></ol>
+        <div id="cards" class="hand"></div>
+        <p>Pot <strong id="pot"></strong></p>
+      </section>
+      <section id="advice" class="advice" aria-live="polite" aria-label="Advice"></section>
+      <section id="controls" class="controls" aria-label="What happened"></section>
+      <p class="notes">Assumes everyone has $50. Chance of winning is against random hands, so it looks too high when someone bets big. Only for friendly games where everyone knows you use this.</p>
+    </main>
+    <script type="module" src="/src/advisor.ts"></script>
+  </body>
+</html>

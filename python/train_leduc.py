@@ -86,12 +86,13 @@ def expected_value(policy, cards, history=""):
                                   probabilities(policy, cards, history)))
 
 
-def best_response(policy, me, deals, history):
+def best_response(policy, me, deals, history, choices=None):
     """Most chips player `me` can win against the policy.
 
     `deals` holds every deal `me` cannot tell apart, each weighted by how likely
     it is that chance and the opponent lead here. One move is chosen for the
-    whole group, so `me` never peeks at the opponent's card.
+    whole group, so `me` never peeks at the opponent's card. Pass a dict as
+    `choices` to also record the chosen move at each spot that can come up.
     """
     if is_finished(history):
         sign = 1 if me == 0 else -1
@@ -100,17 +101,22 @@ def best_response(policy, me, deals, history):
         groups = {}
         for cards, weight in deals:
             groups.setdefault(cards[2], []).append((cards, weight))
-        return sum(best_response(policy, me, group, history + "/")
+        return sum(best_response(policy, me, group, history + "/", choices)
                    for group in groups.values())
 
     moves = legal_moves(history)
     if whose_turn(history) == me:
-        return max(best_response(policy, me, deals, history + move) for move in moves)
+        values = [best_response(policy, me, deals, history + move, choices)
+                  for move in moves]
+        best = max(values)
+        if choices is not None and sum(weight for _, weight in deals) > 0:
+            choices[spot_name(deals[0][0], history)] = moves[values.index(best)]
+        return best
     total = 0
     for i, move in enumerate(moves):
         reached = [(cards, weight * probabilities(policy, cards, history)[i])
                    for cards, weight in deals]
-        total += best_response(policy, me, reached, history + move)
+        total += best_response(policy, me, reached, history + move, choices)
     return total
 
 
